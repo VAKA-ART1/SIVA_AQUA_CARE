@@ -1,0 +1,606 @@
+
+/* ==============================
+   PRODUCT IMAGE
+================================ */
+.product-image {
+    height: 220px;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   HEADER
+================================ */
+.products-header {
+    background: #075b43;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.products-header nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+
+/* ==============================
+   PRODUCTS SECTION
+================================ */
+.products-section {
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax(250px, 1fr) );
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    text-align: left;
+}
+
+.product-card button {
+    background: #087f5b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.product-card .details {
+    display: none;
+    margin-top: 15px;
+}
+
+
+/* ==============================
+   GALLERY PAGE
+================================ */
+
+.gallery-section {
+    padding: 50px 5%;
+    text-align: center;
+    background: #f4f8fb;
+    min-height: 80vh;
+}
+
+.gallery-section h1 {
+    font-size: 36px;
+    color: #123d68;
+    margin-bottom: 10px;
+}
+
+.gallery-section h1 span {
+    color: #159447;
+}
+
+.gallery-section p {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+/* DOCTORS GRID */
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 350px));
+    justify-content: center;
+    gap: 30px;
+}
+
+/* DOCTOR CARD */
+
+.doctor-card {
+    position: relative;
+    height: 480px;
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* DOCTOR IMAGE */
+
+.doctor-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #ffffff;
+}
+
+/* DOCTOR NAME */
+
+.doctor-card h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 22px 10px;
+    color: #ffffff;
+    font-size: 20px;
+    text-align: center;
+    background: linear-gradient(
+        to top,
+        rgba(5, 45, 75, 0.95),
+        rgba(5, 45, 75, 0.55),
+        transparent
+    );
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .doctor-card {
+        height: 400px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .doctor-grid {
+        grid-template-columns: 1fr;
+        padding: 0 10px;
+    }
+
+    .doctor-card {
+        height: 430px;
+    }
+
+    .gallery-section h1 {
+        font-size: 28px;
+    }
+}
+
+/*testimonials*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #183b36;
+    background: #f5faf8;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    padding: 20px 7%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #087f68;
+}
+
+.logo span {
+    color: #183b36;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #284d45;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #079875;
+}
+
+/* HERO */
+.hero {
+    min-height: 440px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #063d35, #087e68);
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    display: inline-block;
+    color: #10b98a;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero .tag {
+    color: #9df4d5;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #8ce8c3;
+}
+
+.hero p {
+    max-width: 600px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #e1f3ed;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 28px;
+    background: #ffffff;
+    color: #087b64;
+    padding: 14px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #bff5dc;
+    transform: translateY(-3px);
+}
+
+/* STATS */
+.stats {
+    max-width: 1100px;
+    margin: -35px auto 50px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.stat-box {
+    background: #ffffff;
+    padding: 28px 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+.stat-box h2 {
+    color: #078c6a;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat-box p {
+    color: #667c75;
+    font-size: 14px;
+}
+
+/* REVIEWS */
+.reviews-section {
+    padding: 55px 8% 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #143e35;
+}
+
+.section-heading p {
+    color: #6b8079;
+    line-height: 1.6;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e4efea;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.09);
+}
+
+.stars {
+    color: #f5b623;
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.review-text {
+    color: #536a62;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 125px;
+    margin-bottom: 25px;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #edf2ef;
+    padding-top: 20px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    background: #d9f3e8;
+    color: #087f65;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.customer h3 {
+    font-size: 15px;
+    color: #21443a;
+    margin-bottom: 5px;
+}
+
+.customer span {
+    font-size: 12px;
+    color: #82948c;
+}
+
+/* CALL TO ACTION */
+.cta {
+    background: #e0f4eb;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.cta h2 {
+    font-size: 32px;
+    color: #12634f;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #607b70;
+    margin-bottom: 25px;
+}
+
+.cta-btn {
+    display: inline-block;
+    background: #078b6b;
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: #056b52;
+}
+
+/* FOOTER */
+footer {
+    background: #103c32;
+    color: #d9eae3;
+    padding: 22px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 60px 7%;
+        min-height: 380px;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    .reviews-section {
+        padding: 40px 6%;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .review-text {
+        min-height: auto;
+    }
+
+    .cta h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* LAB TESTING GALLERY */
+.lab-section {
+    padding: 60px 8% 80px;
+    background: #ffffff;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.lab-card {
+    height: 340px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #dcece6;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.lab-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.lab-card:hover img {
+    transform: scale(1.08);
+}
+
+.lab-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 25px;
+    background: linear-gradient(transparent, rgba(0, 45, 35, 0.9));
+    color: white;
+}
+
+.lab-overlay h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.lab-overlay p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e0f6ed;
+}
+
+/* Mobile responsive */
+@media (max-width: 900px) {
+    .lab-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-card {
+        height: 280px;
+    }
+
+    .lab-section {
+        padding: 45px 6%;
+    }
+}
+

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | SIVA AQUA CARE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark-blue: #073B75;
+    --blue: #087CC1;
+    --light-blue: #DCEEFF;
+    --background: #F5FAFF;
+    --text: #263B50;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 13px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 12px #073b7515;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.logo h2 {
+    color: var(--dark-blue);
+    font-size: 23px;
+}
+
+.logo p {
+    color: #60758A;
+    font-size: 12px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-blue);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 280px;
+    background:
+    linear-gradient(90deg, #052e61d9, #087cc188),
+    url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+    padding: 15px 7%;
+    background: #F1F7FD;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    max-width: 1150px;
+    margin: 70px auto;
+    padding: 0 25px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-image {
+    width: 100%;
+    height: 390px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #073b7520;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-text .small-title {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.about-text h2 {
+    color: var(--dark-blue);
+    font-size: 34px;
+    line-height: 1.3;
+    margin: 12px 0 20px;
+}
+
+.about-text p {
+    font-size: 15px;
+    color: #586B7E;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.about-text h3 {
+    color: var(--blue);
+    margin: 20px 0 8px;
+}
+
+/* HIGHLIGHTS */
+
+.highlights {
+    background: var(--background);
+    padding: 60px 7%;
+}
+
+.highlight-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.highlight-card {
+    background: white;
+    padding: 30px 22px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #073b7510;
+    border-bottom: 3px solid var(--blue);
+}
+
+.highlight-card .symbol {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.highlight-card h3 {
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.highlight-card p {
+    font-size: 14px;
+    color: #60758A;
+    line-height: 1.7;
+}
+
+/* LABORATORY SECTION */
+
+.laboratory {
+    padding: 75px 7%;
+    text-align: center;
+    background: white;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+.section-heading span {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--dark-blue);
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #64778A;
+    line-height: 1.8;
+}
+
+.lab-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.lab-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px #073b7518;
+    transition: .3s;
+}
+
+.lab-card:hover {
+    transform: translateY(-7px);
+}
+
+.lab-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.lab-info {
+    padding: 22px 15px;
+}
+
+.lab-info h3 {
+    color: var(--dark-blue);
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.lab-info p {
+    color: var(--blue);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: linear-gradient(120deg, #073B75, #087CC1);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.contact h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.contact p {
+    margin: 8px 0;
+}
+
+.contact a {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 30px;
+    background: white;
+    color: var(--dark-blue);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.contact a:hover {
+    background: var(--light-blue);
+}
+
+/* FOOTER */
+
+footer {
+    background: #052B50;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        margin: 40px auto;
+        gap: 25px;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+
+    .about-text h2 {
+        font-size: 27px;
+    }
+
+    .highlight-grid,
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .lab-card img {
+        height: 280px;
+    }
+}
+
+
+.company-intro {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    max-width: 900px;
+    margin: 15px auto;
+    color: #333;
+    word-spacing: 1px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        <img src="images/logo.png" alt="Siva Aqua Care Logo">
+
+        <div>
+            <h2>SIVA AQUA CARE</h2>
+            <p>Complete Aquaculture Solutions</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="products.html">OUR PRODUCTS</a>
+        <a href="about.html" class="active">ABOUT US</a>
+        <a href="index.html#contact">CONTACT US</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+        <h1>ABOUT US</h1>
+        <p>Healthy Ponds. Better Harvests.</p>
+    </div>
+
+</section>
+
+<!-- BREADCRUMB -->
+
+<div class="breadcrumb">
+    <a href="index.html">Home</a> / About Us
+</div>
+
+<!-- ABOUT COMPANY WITH GLASS BUILDING IMAGE -->
+
+<section class="about">
+
+    <div class="about-image">
+
+        <img
+         src="assets/gallery/building.jpg"
+        alt="SIVA AQUA CARE Building">
+    </div>
+
+    <div class="about-text">
+
+        <span class="small-title">
+            WELCOME TO SIVA AQUA CARE
+        </span>
+
+        <h2>Complete Aquaculture Solutions</h2>
+
+       <p class="company-intro">
+          We introduce ourselves as one of the reputed
+          organizations in the aquaculture industry, serving
+          customers since 2010. We have our own manufacturing
+          unit located in Gannavaram, Krishna District,
+          Andhra Pradesh, India. We cater to the diverse needs
+          and requirements of our customers, ensuring their
+          utmost satisfaction. We proudly serve customers
+          across national and international markets and
+          export our products to various countries.
+        </p>
+
+        <p>
+            SIVA AQUA CARE is dedicated to providing
+            complete aquaculture solutions for fish and
+            shrimp farmers.
+        </p>
+
+        <p>
+            We focus on supporting healthy pond management
+            through quality aquaculture products and
+            practical product guidance.
+        </p>
+
+        <p>
+            Our aim is to help farmers maintain better pond
+            conditions, support aquatic health and work
+            towards better harvests.
+        </p>
+
+        <h3>Our Commitment</h3>
+
+        <p>
+            Quality Products | Customer Support |
+            Farmer Satisfaction
+        </p>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="highlights">
+
+    <div class="highlight-grid">
+
+        <div class="highlight-card">
+
+            <div class="symbol">🌊</div>
+
+            <h3>Quality Products</h3>
+
+            <p>
+                Aquaculture products designed to support
+                fish and shrimp farming needs.
+            </p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <div class="symbol">🐟</div>
+
+            <h3>Complete Solutions</h3>
+
+            <p>
+                Product solutions for pond care,
+                aquatic health and pond management.
+            </p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <div class="symbol">🤝</div>
+
+            <h3>Farmer Support</h3>
+
+            <p>
+                We value farmer relationships and provide
+                helpful product guidance.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OUR LABORATORY -->
+
+<section class="laboratory">
+
+    <div class="section-heading">
+
+        <span>OUR FACILITIES</span>
+
+        <h2>OUR LABORATORY</h2>
+
+        <p>
+            Our laboratory facilities support aquaculture
+            product research, water quality testing and
+            technical evaluation.
+        </p>
+
+    </div>
+
+    <div class="lab-grid">
+
+        <!-- LAB IMAGE 1 -->
+
+        <div class="lab-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900"
+            alt="Scientific Research Laboratory">
+
+            <div class="lab-info">
+
+                <h3>Research & Development</h3>
+
+                <p>Laboratory Research Facilities</p>
+
+            </div>
+
+        </div>
+
+        <!-- LAB IMAGE 2 -->
+
+        <div class="lab-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=900"
+            alt="Laboratory Testing Equipment">
+
+            <div class="lab-info">
+
+                <h3>Water Quality Testing</h3>
+
+                <p>Water Analysis & Testing</p>
+
+            </div>
+
+        </div>
+
+        <!-- LAB IMAGE 3 -->
+
+        <div class="lab-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=900"
+            alt="Laboratory Equipment and Research">
+
+            <div class="lab-info">
+
+                <h3>Quality Testing</h3>
+
+                <p>Product Quality Evaluation</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+    <h2>Let's Grow Together!</h2>
+
+    <p>
+        Contact SIVA AQUA CARE for aquaculture product
+        enquiries and support.
+    </p>
+
+    <p>Vijayawada, Andhra Pradesh, India</p>
+
+    <p>WhatsApp: 9550738808</p>
+
+    <a href="https://wa.me/919550738808">
+        Contact Us on WhatsApp
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 SIVA AQUA CARE. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

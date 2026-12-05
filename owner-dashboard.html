@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard | SIVA AQUA CARE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7fb;color:#073b78}
+header{background:#06366f;color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px;margin:0}
+button{border:0;border-radius:7px;padding:10px 15px;font-weight:700;cursor:pointer}
+.logout{background:#e53935;color:#fff}
+.wrap{max-width:1200px;margin:25px auto;padding:0 16px}
+.panel{background:#fff;border:1px solid #dce8f0;border-radius:13px;padding:22px;margin-bottom:22px;box-shadow:0 4px 16px #073b780d}
+.panel h2{margin:0 0 16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:flex;flex-direction:column;gap:7px;font-weight:700;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbdbe6;border-radius:7px;font:inherit}
+textarea{min-height:82px;resize:vertical}
+.full{grid-column:1/-1}
+.save{background:#168c27;color:#fff}
+.cancel{background:#e8eff4;color:#244d70;margin-left:7px}
+.products-list{display:grid;gap:12px}
+.product{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e5edf2;padding:12px 0;flex-wrap:wrap}
+.product img{width:86px;height:86px;object-fit:contain;background:#f7fafc;border:1px solid #edf2f6;border-radius:8px}
+.details{flex:1;min-width:170px}
+.details h3{margin:0 0 6px}
+.details p{margin:4px 0;color:#60758a;font-size:13px}
+.status{font-weight:bold}
+.edit{background:#087fa5;color:white}
+.delete{background:#e53935;color:white;margin-left:6px}
+.note{font-size:13px;line-height:1.6;color:#64798b}
+#sourceFrame{display:none}
+@media(max-width:650px){form{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}.product img{width:68px;height:68px}}
+
+
+/* RESPONSIVE WEBSITE DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+
+    .container {
+        width: 95%;
+        max-width: 100%;
+    }
+
+    .products-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 94%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    header {
+        padding: 12px 10px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .products-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    button,
+    .btn {
+        max-width: 100%;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>SIVA AQUA CARE — Owner Dashboard</h1>
+  <button class="logout" type="button" onclick="logoutOwner()">Logout</button>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2 id="formHeading">Add New Product</h2>
+    <form id="productForm">
+      <label>Product Name<input name="name" required></label>
+      <label>Product Size<input name="size" placeholder="Example: 1 kg"></label>
+      <label>Category
+        <select name="category">
+          <option>Water Care</option><option>Probiotics</option>
+          <option>Minerals</option><option>Feed Supplements</option>
+          <option>Disinfectants</option><option>Other</option>
+        </select>
+      </label>
+      <label>Availability
+        <select name="availability"><option>Available</option><option>Out of Stock</option></select>
+      </label>
+      <label class="full">Description<textarea name="summary"></textarea></label>
+      <label>Composition<textarea name="composition"></textarea></label>
+      <label>Benefits / Uses<textarea name="benefits"></textarea></label>
+      <label>Dosage<textarea name="dosage"></textarea></label>
+      <label>Product Image (choose only if changing image)<input name="photo" type="file" accept="image/*"></label>
+      <div class="full">
+        <button class="save" type="submit">Save Product</button>
+        <button class="cancel" type="button" onclick="resetForm()">Cancel</button>
+      </div>
+    </form>
+    <p class="note">Existing product images and details are loaded from your current products.html page.</p>
+  </section>
+
+  <section class="panel">
+    <h2>All Products</h2>
+    <div id="productsList" class="products-list">Loading existing products…</div>
+  </section>
+</main>
+
+<iframe id="sourceFrame" src="products.html" title="Load original product catalogue"></iframe>
+
+<script>
+const STORAGE_KEY = "sivaAquaProductsSharedV2";
+const OLD_KEY = "sivaAquaOwnerProductsV1";
+let products = [];
+let editIndex = -1;
+const form = document.getElementById("productForm");
+const productsList = document.getElementById("productsList");
+
+function isOwner() {
+  return localStorage.getItem("isOwner") === "true";
+}
+if (!isOwner()) {
+  window.location.replace("owner.html");
+}
+
+function logoutOwner() {
+  localStorage.removeItem("isOwner");
+  window.location.href = "owner.html";
+}
+
+function saveProducts() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({products:products}));
+    return true;
+  } catch (error) {
+    alert("Browser storage is full. Please use smaller product images.");
+    return false;
+  }
+}
+
+function initialiseFromCurrentPage() {
+  const existing = localStorage.getItem(STORAGE_KEY);
+  if (existing) {
+    try {
+      const parsed = JSON.parse(existing);
+      if (Array.isArray(parsed.products)) {
+        products = parsed.products;
+        renderProducts();
+        return;
+      }
+    } catch (e) {}
+  }
+
+  const frame = document.getElementById("sourceFrame");
+  const doc = frame.contentDocument;
+  if (!doc) {
+    productsList.textContent = "Could not load products.html. Open this website using the local server.";
+    return;
+  }
+
+  const detailMap = frame.contentWindow.SIVA_PRODUCT_DETAILS || {};
+  products = Array.from(doc.querySelectorAll(".product-grid .product-card")).map(card => {
+    const name = card.querySelector("h3")?.textContent.trim() || "";
+    const img = card.querySelector("img")?.getAttribute("src") || card.querySelector("img")?.src || "";
+    const size = card.querySelector(".product-size")?.textContent.trim() || "";
+    const summary = card.querySelector(".product-info p")?.textContent.trim() || "";
+    const details = detailMap[name] || {};
+    return {
+      name, size, photo: img, summary,
+      composition: details.composition || "",
+      benefits: details.benefits || "",
+      dosage: details.dosage || "",
+      category: "Other",
+      availability: "Available"
+    };
+  });
+
+  try {
+    const oldProducts = JSON.parse(localStorage.getItem(OLD_KEY) || "[]");
+    oldProducts.forEach(p => {
+      if (!products.some(x => x.name.toLowerCase() === (p.name || "").toLowerCase())) {
+        products.push({
+          name:p.name || "", size:p.size || "", photo:p.photo || "",
+          summary:p.summary || "", composition:p.composition || "",
+          benefits:p.benefits || "", dosage:p.dosage || "",
+          category:"Other", availability:"Available"
+        });
+      }
+    });
+  } catch (e) {}
+
+  saveProducts();
+  renderProducts();
+}
+
+function renderProducts() {
+  productsList.innerHTML = "";
+  if (!products.length) {
+    productsList.textContent = "No products found.";
+    return;
+  }
+
+  products.forEach((p, index) => {
+    const row = document.createElement("div");
+    row.className = "product";
+    const image = document.createElement("img");
+    image.src = p.photo || "";
+    image.alt = p.name || "Product";
+
+    const details = document.createElement("div");
+    details.className = "details";
+    const title = document.createElement("h3");
+    title.textContent = p.name;
+    const summary = document.createElement("p");
+    summary.textContent = p.summary || "No description";
+    const category = document.createElement("p");
+    category.textContent = "Category: " + (p.category || "Other");
+    const status = document.createElement("p");
+    status.className = "status";
+    status.textContent = "Availability: " + (p.availability || "Available");
+    details.append(title, summary, category, status);
+
+    const actions = document.createElement("div");
+    const edit = document.createElement("button");
+    edit.className = "edit";
+    edit.textContent = "Edit";
+    edit.type = "button";
+    edit.onclick = () => editProduct(index);
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "Delete";
+    remove.type = "button";
+    remove.onclick = () => deleteProduct(index);
+    actions.append(edit, remove);
+    row.append(image, details, actions);
+    productsList.append(row);
+  });
+}
+
+function editProduct(index) {
+  const p = products[index];
+  editIndex = index;
+  const f = form.elements;
+  f.name.value = p.name || "";
+  f.size.value = p.size || "";
+  f.category.value = p.category || "Other";
+  f.availability.value = p.availability || "Available";
+  f.summary.value = p.summary || "";
+  f.composition.value = p.composition || "";
+  f.benefits.value = p.benefits || "";
+  f.dosage.value = p.dosage || "";
+  f.photo.value = "";
+  document.getElementById("formHeading").textContent = "Edit Product";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteProduct(index) {
+  const name = products[index].name;
+  if (!confirm('Delete "' + name + '"? This will remove it from the customer products page in this browser.')) return;
+  products.splice(index, 1);
+  if (saveProducts()) renderProducts();
+}
+
+function resetForm() {
+  form.reset();
+  editIndex = -1;
+  document.getElementById("formHeading").textContent = "Add New Product";
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  if (!isOwner()) {
+    alert("Owner login required.");
+    window.location.href = "owner.html";
+    return;
+  }
+  const f = form.elements;
+  const previous = editIndex >= 0 ? products[editIndex] : null;
+
+  function commit(photo) {
+    const item = {
+      name:f.name.value.trim(),
+      size:f.size.value.trim(),
+      category:f.category.value,
+      availability:f.availability.value,
+      summary:f.summary.value.trim(),
+      composition:f.composition.value.trim(),
+      benefits:f.benefits.value.trim(),
+      dosage:f.dosage.value.trim(),
+      photo:photo || ""
+    };
+    if (!item.name) return alert("Enter product name.");
+    if (editIndex >= 0) products[editIndex] = item;
+    else products.push(item);
+
+    if (saveProducts()) {
+      resetForm();
+      renderProducts();
+      alert("Product saved. Open or refresh products.html to see the changes.");
+    } else if (previous) {
+      products[editIndex] = previous;
+    } else {
+      products.pop();
+    }
+  }
+
+  const file = f.photo.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = () => commit(reader.result);
+    reader.readAsDataURL(file);
+  } else if (previous) {
+    commit(previous.photo);
+  } else {
+    alert("Please choose a product image.");
+  }
+});
+
+document.getElementById("sourceFrame").addEventListener("load", initialiseFromCurrentPage);
+</script>
+</body>
+</html>

@@ -51,6 +51,139 @@ footer{background:#06366f}
 .detail-overlay{position:fixed;inset:0;background:#061b32b8;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}.detail-overlay[hidden],.owner-panel[hidden]{display:none!important}.detail-dialog{position:relative;background:#fff;border-radius:16px;max-width:920px;width:100%;max-height:90vh;overflow:auto;padding:26px}.detail-close{position:absolute;right:15px;top:10px;border:0;background:#eaf1f5;border-radius:50%;width:38px;height:38px;font-size:26px;cursor:pointer}.detail-content{display:grid;grid-template-columns:minmax(220px, .8fr) 1.2fr;gap:26px}.detail-image{min-height:260px;background:#f6fafc;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:15px}.detail-image img{max-width:100%;max-height:330px;object-fit:contain}.detail-kicker{color:#168c45;font-size:11px;font-weight:800;letter-spacing:1.5px}.detail-copy h2{color:#06366f;margin:8px 40px 8px 0}.detail-size{display:inline-block;background:#eaf5ed;color:#147a35;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}.detail-copy h3{color:#087fa5;font-size:15px;margin:16px 0 5px}.detail-copy p{color:#536f88;line-height:1.65;white-space:pre-line;margin:5px 0}.detail-enquire{display:inline-block;margin-top:18px;background:#168c27;color:#fff;padding:12px 18px;border-radius:8px;font-weight:700}
 @media(max-width:700px){.form-grid,.detail-content{grid-template-columns:1fr}.detail-dialog{padding:18px}.detail-image{min-height:180px}.owner-panel{padding:0 12px}}
 </style>
+
+<style>
+/* Product management is available only in owner-dashboard.html */
+#addProductBtn, #logoutBtn, #ownerPanel { display:none !important; }
+/* BLUE PRODUCT CARD BACKGROUND */
+.product-card {
+    background: #86B9D8 !important;
+    border: 2px solid #B7D3E3 !important;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+/* BLUE BACKGROUND BEHIND PRODUCT IMAGE */
+.product-photo {
+    background: #86B9D8 !important;
+}
+
+/* PRODUCT NAME */
+.product-info h3 {
+    color: #000 !important;
+}
+
+/* PRODUCT DESCRIPTION */
+.product-info p {
+    color: #172B3A !important;
+}
+
+
+/* RESPONSIVE WEBSITE DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+
+    .container {
+        width: 95%;
+        max-width: 100%;
+    }
+
+    .products-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 94%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    header {
+        padding: 12px 10px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .products-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    button,
+    .btn {
+        max-width: 100%;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+</style>
+
 </head><body><div class="product-page-top">
     <strong>SIVA AQUA CARE — Our Products</strong>
 
@@ -153,6 +286,7 @@ footer{background:#06366f}
  "S-TAIN":{summary:"Osmoregulatory inhibitor and growth promoter.",composition:"Combination of betaine and digestive enzymes.",benefits:"The brochure says it supports osmoregulatory function and basic metabolic rate in adverse conditions. It is described as useful in high- and low-salinity shrimp-culture waters, helping manage stress, support growth and survival, and protect against soft shell.",dosage:"8–10 g per kg feed during regular culture; 15–20 g per kg feed in adverse conditions."},
  "S-ZYME":{summary:"Feed probiotic with enzymes.",composition:"Lactobacillus sporogenes, Lactobacillus acidophilus, alpha amylase, phytase, hemicellulase, protease, seaweed extract, yeast and poly-phosphate Vitamin C.",benefits:"Improves digestive-system efficiency, supports faster growth and weight gain, enhances resistance and survival, improves FCR and may increase yields.",dosage:"Add 10 g per kg of feed using Pro Gel binder."}
  };
+ window.SIVA_PRODUCT_DETAILS = details;
  const cards=[...document.querySelectorAll('.product-card')];
  function cardData(card){
   const name=card.querySelector('h3')?.textContent.trim()||'';
@@ -238,6 +372,101 @@ logoutBtn.addEventListener("click", function() {
  });
 })();
 </script>
+
+<script>
+/* Shared product catalogue for this browser: owner-dashboard.html writes this key. */
+(function () {
+  const KEY = "sivaAquaProductsSharedV2";
+
+  function renderSharedProducts() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); }
+    catch (e) { saved = null; }
+    if (!saved || !Array.isArray(saved.products)) return;
+
+    const grid = document.querySelector(".product-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    saved.products.forEach(function (p) {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      const photo = document.createElement("div");
+      photo.className = "product-photo";
+      const img = document.createElement("img");
+      img.src = p.photo || "";
+      img.alt = p.name || "Product";
+      img.loading = "lazy";
+      photo.appendChild(img);
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+      const h = document.createElement("h3");
+      h.textContent = p.name || "";
+      info.appendChild(h);
+
+      if (p.size) {
+        const size = document.createElement("span");
+        size.className = "product-size";
+        size.textContent = p.size;
+        info.appendChild(size);
+      }
+
+      const desc = document.createElement("p");
+      desc.textContent = p.summary || "";
+      info.appendChild(desc);
+
+      if (p.availability === "Out of Stock") {
+        const stock = document.createElement("p");
+        stock.textContent = "Currently unavailable";
+        stock.style.color = "#c62828";
+        stock.style.fontWeight = "bold";
+        info.appendChild(stock);
+      }
+
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "know-more";
+      more.textContent = "Know More";
+      more.addEventListener("click", function () {
+        document.getElementById("detailImage").src = p.photo || "";
+        document.getElementById("detailImage").alt = p.name || "";
+        document.getElementById("detailTitle").textContent = p.name || "";
+        document.getElementById("detailSize").textContent = p.size || "Contact for available size";
+        document.getElementById("detailSummary").textContent = p.summary || "";
+        document.getElementById("detailComposition").textContent = p.composition || "";
+        document.getElementById("detailBenefits").textContent = p.benefits || "";
+        document.getElementById("detailDosage").textContent = p.dosage || "";
+        document.getElementById("detailEnquire").href =
+          "https://wa.me/919550738808?text=" +
+          encodeURIComponent("Hello SIVA AQUA CARE, I need details about " + p.name + ".");
+        document.getElementById("detailOverlay").hidden = false;
+      });
+      info.appendChild(more);
+
+      const enquire = document.createElement("a");
+      enquire.className = "product-enquire";
+      enquire.target = "_blank";
+      enquire.rel = "noopener";
+      enquire.href = "https://wa.me/919550738808?text=" +
+        encodeURIComponent("Hello SIVA AQUA CARE, I need details about " + p.name + ".");
+      enquire.textContent = "Enquire on WhatsApp →";
+      info.appendChild(enquire);
+
+      card.append(photo, info);
+      grid.appendChild(card);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderSharedProducts);
+  } else {
+    renderSharedProducts();
+  }
+})();
+</script>
+
 </body>
 
 

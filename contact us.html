@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | SIVA AQUA CARE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4faff;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    background: #075477;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a9e8ff;
+}
+
+/* PAGE TITLE */
+
+.page-title {
+    background: linear-gradient(120deg, #087e9e, #075477);
+    text-align: center;
+    color: white;
+    padding: 65px 20px;
+}
+
+.page-title h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.page-title p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    padding: 65px 7%;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info,
+.contact-form {
+    background: white;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: #075477;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-bottom: 25px;
+}
+
+.contact-item h3 {
+    color: #087e9e;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.contact-item p {
+    line-height: 1.7;
+    color: #555;
+}
+
+.contact-item a {
+    color: #333;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: #087e9e;
+}
+
+/* ENQUIRY FORM */
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 17px;
+    border: 1px solid #ccd9e0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #087e9e;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 15px;
+    background: #087e9e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: #075477;
+}
+
+/* FOOTER */
+
+footer {
+    background: #063d55;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title h1 {
+        font-size: 29px;
+    }
+}
+
+
+/* RESPONSIVE WEBSITE DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+
+    .container {
+        width: 95%;
+        max-width: 100%;
+    }
+
+    .products-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 94%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    header {
+        padding: 12px 10px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .products-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    button,
+    .btn {
+        max-width: 100%;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        <h2>SIVA AQUA CARE</h2>
+        <p>Healthy Ponds. Better Harvests.</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Our Products</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact us.html">Contact</a>
+    </nav>
+
+</header>
+
+<!-- PAGE TITLE -->
+
+<section class="page-title">
+
+    <h1>Contact Us</h1>
+
+    <p>
+        We are here to help you with complete aquaculture solutions.
+        Contact SIVA AQUA CARE for product details and enquiries.
+    </p>
+
+</section>
+
+<!-- CONTACT DETAILS AND FORM -->
+
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-info">
+
+            <h2>Get In Touch</h2>
+
+            <div class="contact-item">
+                <h3>📍 Our Location</h3>
+                <p>
+                    Gannavaram near Vijayawada,<br>
+                    Andhra Pradesh, India.
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>📞 Phone Number</h3>
+                <p>
+                    <a href="tel:+919550738808">
+                        +91 9550738808
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>✉️ Email Address</h3>
+                <p>
+                    <a href="mailto:info@sivaaquacare.com">
+                        info@sivaaquacare.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>🌐 Our Services</h3>
+                <p>
+                    Aquaculture Products<br>
+                    Fish Farming Solutions<br>
+                    Shrimp Farming Solutions
+                </p>
+            </div>
+
+        </div>
+
+        <!-- ENQUIRY FORM -->
+
+        <div class="contact-form">
+
+            <h2>Send Us An Enquiry</h2>
+
+            <form id="contactForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter Your Name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter Your Phone Number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Your Email"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    rows="5"
+                    placeholder="Enter Your Message"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Enquiry on WhatsApp
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>SIVA AQUA CARE</h3>
+
+    <p>Healthy Ponds. Better Harvests.</p>
+
+    <p>
+        © 2026 SIVA AQUA CARE. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- WHATSAPP FORM SCRIPT -->
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const whatsappMessage =
+        "SIVA AQUA CARE - New Enquiry\n\n" +
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Email: " + email + "\n" +
+        "Message: " + message;
+
+    const whatsappURL =
+        "https://wa.me/919550738808?text=" +
+        encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>

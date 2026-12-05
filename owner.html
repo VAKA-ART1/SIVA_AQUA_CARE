@@ -108,7 +108,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
         password === "Aqua@123"
     ) {
         localStorage.setItem("isOwner", "true");
-        window.location.href = "products.html";
+        window.location.href = "owner-dashboard.html";
     } else {
         document.getElementById("error").textContent =
         "Invalid username or password!";
